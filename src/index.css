@@ -1,0 +1,408 @@
+/* ============================================================
+   CHARTE MOHAMED — celle de sa page de vente et de ses présentations.
+   Thème CLAIR uniquement.
+   Papier crème #F7F5EF, cartes blanches, bloc et champs #FBFAF6,
+   filet #E3DFD3, encre marine #14182B / #555A6C / #737787.
+   Un accent : le doré #E9BC5A. Ce qui est posé dessus s'écrit à
+   l'encre marine ; le doré en petit texte est foncé (#8A6420) pour
+   rester lisible sur le blanc. Le bouton principal est doré, texte
+   marine, comme sur la page.
+   Le vert #1E8A5B est réservé à ce qui est « validé / terminé ».
+   Space Grotesk pour les titres, Inter pour le reste. Polices en
+   local (public/fonts). Si le client change de charte, seules ces
+   variables bougent.
+   ============================================================ */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-var.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/inter-latin-ext-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --color-bg: #f7f5ef;            /* papier */
+  --color-surface: #ffffff;       /* cartes */
+  --color-surface-2: #fbfaf6;     /* bloc dans une carte */
+  --color-field: #fbfaf6;         /* champs */
+  --color-line: #e3dfd3;
+  --color-line-2: #cfcabb;
+  --color-text: #14182b;          /* encre */
+  --color-text-2: #555a6c;        /* gris */
+  --color-text-3: #737787;
+  --color-accent: #e9bc5a;        /* le doré, seul accent */
+  --color-accent-hover: #dfac40;
+  --color-accent-text: #8a6420;   /* le doré en petit texte, foncé pour le blanc */
+  --color-accent-soft: rgba(233, 188, 90, .10);
+  --color-on-accent: #14182b;     /* texte posé sur le doré : l'encre */
+  --color-success: #1e8a5b;       /* validé, terminé */
+  --color-success-soft: rgba(30, 138, 91, .10);
+  --color-error: #b3310f;
+  --grad: linear-gradient(#e9bc5a, #e9bc5a);   /* aplat doré */
+  --color-bouton: #e9bc5a;        /* le bouton principal : doré, texte marine */
+  --color-bouton-hover: #dfac40;
+  --ombre-carte: 0 1px 2px rgba(20, 24, 43, .04), 0 10px 26px -12px rgba(20, 24, 43, .11);
+
+  /* Les mêmes, en canaux, pour les opacités de Tailwind (bg-accent/20…). */
+  --rgb-bg: 247 245 239;
+  --rgb-surface: 255 255 255;
+  --rgb-surface-2: 251 250 246;
+  --rgb-text: 20 24 43;
+  --rgb-text-2: 85 90 108;
+  --rgb-text-3: 115 119 135;
+  --rgb-accent: 233 188 90;
+  --rgb-accent-hover: 223 172 64;
+  --rgb-accent-text: 138 100 32;
+  --rgb-on-accent: 20 24 43;
+  --rgb-success: 30 138 91;
+  --rgb-error: 179 49 15;
+
+  --font-display: 'Space Grotesk', 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-pixel: 'Space Grotesk', 'Inter Variable', sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply text-ink antialiased;
+    background: var(--color-bg);
+    font-family: var(--font-ui);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: -0.011em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    @apply text-navy;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Les grands titres : Inter serré, comme sur la page de vente. */
+  h1, h2 {
+    font-family: var(--font-display) !important;
+    font-weight: 560 !important;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[18px] border border-line bg-surface;
+    box-shadow: var(--ombre-carte);
+  }
+
+  .card-link {
+    @apply card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50;
+  }
+
+  /* Le bouton principal : doré, texte marine, comme sur la page. */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2.5 rounded-[14px] px-6 py-3
+           text-[15px] font-semibold transition duration-200
+           disabled:cursor-not-allowed disabled:opacity-50;
+    color: var(--color-text);
+    background: var(--color-bouton);
+    min-height: 48px;
+    letter-spacing: .005em;
+    font-family: var(--font-ui);
+    box-shadow: 0 12px 24px -14px rgba(169, 120, 31, .75);
+  }
+  @media (hover: hover) {
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--color-bouton-hover);
+      box-shadow: 0 18px 30px -14px rgba(169, 120, 31, .8);
+    }
+  }
+  .btn:active:not(:disabled) { transform: none; }
+
+  /* Le bouton secondaire : un contour sobre. */
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-[14px] border border-line-strong
+           px-5 py-3 text-[14px] font-semibold text-navy transition duration-200;
+    min-height: 44px;
+    background: #ffffff;
+  }
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      border-color: rgb(var(--rgb-accent) / .6);
+      background: var(--color-accent-soft);
+    }
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line-strong px-4 py-3 text-navy
+           transition placeholder:text-muted focus:border-accent focus:outline-none
+           focus:ring-4 focus:ring-accent/20;
+    background: var(--color-field);
+  }
+
+  .eyebrow {
+    @apply text-[11.5px] font-medium uppercase tracking-[0.12em] text-muted;
+    font-family: var(--font-mono);
+  }
+
+  /* Le mot clé d'un titre : brun doré en Space Grotesk, comme sur la page. */
+  .mot-cle {
+    color: var(--color-accent-text);
+    font-family: var(--font-pixel);
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Un emplacement à remplir : visible exprès. */
+  .todo {
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    font-family: var(--font-mono);
+    color: #7a5600;
+    background: rgba(232, 180, 40, .14);
+    border: 1px dashed rgba(160, 115, 0, .5);
+    border-radius: 6px;
+    padding: 2px 8px;
+    vertical-align: middle;
+    text-transform: none;
+    white-space: normal;
+  }
+
+  /* La carte qui porte le poids de la page : un fin contour doré et
+     un halo discret, comme la carte du formulaire de la page. */
+  .carte-phare {
+    @apply relative overflow-hidden rounded-[22px] p-6 sm:p-8;
+    background: var(--color-surface);
+    border: 1.5px solid rgba(233, 188, 90, .7);
+    box-shadow: 0 0 0 6px rgba(233, 188, 90, .10), var(--ombre-carte);
+  }
+
+  /* Une ligne du programme : un numéro, un titre, un état. */
+  .ligne-video {
+    @apply flex w-full items-center gap-4 rounded-[14px] border border-line bg-surface px-4 py-3.5 text-left transition duration-200 sm:gap-5 sm:px-5 sm:py-4;
+  }
+  @media (hover: hover) {
+    button.ligne-video:hover, a.ligne-video:hover {
+      @apply border-accent/60;
+      transform: translateY(-1px);
+    }
+  }
+  .ligne-video.prochaine {
+    @apply border-accent/60 bg-panel;
+  }
+  .ligne-video.verrou {
+    background: transparent;
+    border-style: dashed;
+  }
+
+  /* Le numéro : une petite case arrondie. */
+  .num-video {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 42px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgb(var(--rgb-accent) / .35);
+    background: var(--color-accent-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--color-accent-text);
+  }
+  .prochaine .num-video { color: var(--color-on-accent); background: var(--grad); border-color: transparent; }
+  .verrou .num-video { color: var(--color-text-3); background: transparent; border-color: var(--color-line-2); }
+
+  .rond-etat {
+    @apply grid h-9 w-9 flex-none place-items-center rounded-full;
+  }
+
+  /* Le jour du programme : « Jour » + chiffre. */
+  .jour-num {
+    @apply flex flex-none flex-col items-center justify-center rounded-[12px] border border-line-strong bg-canvas;
+    width: 58px;
+    height: 58px;
+  }
+  .jour-num small {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-text-3);
+    line-height: 1;
+  }
+  .jour-num b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 23px;
+    line-height: 1.05;
+    color: var(--color-text);
+  }
+  .jour-num.atteint { background: var(--grad); border-color: transparent; }
+  .jour-num.atteint small, .jour-num.atteint b { color: var(--color-on-accent); }
+  .verrou .jour-num b { color: var(--color-text-3); }
+
+  /* ---------- Les tuiles : modules et jours ----------
+     Une couverture (un grand numéro sur un fond clair quadrillé), puis le
+     titre. Pas d'image ni de dessin : la même couverture pour tous, seul le
+     numéro change. La tuile « prochaine » prend le contour en dégradé. */
+  .tuile {
+    @apply flex h-full w-full flex-col overflow-hidden rounded-[18px] border border-line bg-surface text-left transition duration-200;
+  }
+  @media (hover: hover) {
+    a.tuile:hover, button.tuile:hover { @apply border-accent/60; transform: translateY(-2px); }
+    a.tuile.prochaine:hover, button.tuile.prochaine:hover { border-color: transparent; }
+  }
+  .tuile.prochaine {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+      var(--grad) border-box;
+  }
+  .tuile.verrou { background: transparent; border-style: dashed; }
+
+  .couverture {
+    position: relative;
+    width: 100%;
+    flex: none;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-line);
+    background:
+      linear-gradient(rgba(20, 24, 43, .045) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, rgba(20, 24, 43, .045) 1px, transparent 1px) 0 0 / 22px 22px,
+      #f3f0e8;
+  }
+  .verrou .couverture { background: transparent; border-bottom-style: dashed; }
+  .couverture .numero {
+    position: absolute;
+    left: 16px;
+    bottom: -0.16em;
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #cfcabb;
+  }
+  .couverture .numero small {
+    font-size: .36em;
+    letter-spacing: .02em;
+    margin-right: .08em;
+  }
+  .prochaine .couverture .numero {
+    -webkit-text-stroke: 0;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .couverture.fait .numero { -webkit-text-stroke: 0; color: rgb(var(--rgb-success) / .35); }
+  .prochaine .couverture::before {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #e9bc5a;
+    filter: blur(80px);
+    opacity: .16;
+  }
+  .couverture .coin { position: absolute; left: 14px; top: 12px; }
+  .couverture .action { position: absolute; right: 14px; bottom: 14px; }
+  .couverture .progres {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--grad);
+  }
+
+  @media (max-width: 639px) {
+    .couverture { aspect-ratio: 16 / 5; }
+    .couverture .numero { font-size: 64px; left: 14px; }
+    .couverture .action { right: 12px; bottom: 10px; }
+  }
+
+  /* La marque de section : un petit trait doré. */
+  .barres {
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    flex: none;
+    border-radius: 2px;
+    background: var(--grad);
+  }
+
+  /* L'apparition de chaque page, une seule fois. */
+  .page-in {
+    animation: page-in .45s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1
+           text-xs font-semibold;
+  }
+  .pill-accent { color: var(--color-on-accent); background: var(--grad); }
+  .pill-success { @apply bg-success-bg text-success; }
+  .pill-muted { @apply bg-canvas text-muted; }
+
+  /* Une barre de progression : le doré sur un rail clair. */
+  .barre-progres { @apply h-1.5 overflow-hidden rounded-full bg-canvas; }
+  .barre-progres > span { display: block; height: 100%; border-radius: inherit; background: var(--grad); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
