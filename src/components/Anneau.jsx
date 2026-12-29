@@ -10,7 +10,7 @@ export default function Anneau({
   taille = 52,
   epaisseur = 5,
   couleur = 'var(--color-accent)',
-  fond = 'rgba(20,24,43,.09)',
+  fond = 'rgba(255,255,255,.10)',
   texte,
   className = '',
 }) {

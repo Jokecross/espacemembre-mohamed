@@ -173,7 +173,7 @@ export default function Rejoindre({ member }) {
               required
               checked={form.compris}
               onChange={(e) => setForm({ ...form, compris: e.target.checked })}
-              className="mt-1 h-4 w-4 flex-none accent-[#14182b]"
+              className="mt-1 h-4 w-4 flex-none accent-[#3b3cf6]"
             />
             <span>
               J'ai compris que c'est une candidature : elle ne vaut ni promesse d'emploi, ni promesse de revenu.

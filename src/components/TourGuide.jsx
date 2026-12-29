@@ -111,7 +111,7 @@ export default function TourGuide({ onFini }) {
           top: zone.y,
           width: zone.w,
           height: zone.h,
-          boxShadow: '0 0 0 9999px rgba(20,24,43,.55)',
+          boxShadow: '0 0 0 9999px rgba(0,0,0,.72)',
         }}
       />
 

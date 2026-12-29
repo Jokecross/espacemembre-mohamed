@@ -353,7 +353,7 @@ function Module({ module: m, onChange }) {
               await supabase.from('modules').update({ is_intro: e.target.checked }).eq('id', m.id)
               onChange()
             }}
-            className="h-4 w-4 accent-[#14182b]"
+            className="h-4 w-4 accent-[#3b3cf6]"
           />
           Introduction
         </label>

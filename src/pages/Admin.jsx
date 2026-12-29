@@ -333,7 +333,7 @@ function Accompagnement() {
           type="checkbox"
           checked={!!f.actif}
           onChange={(e) => setF({ ...f, actif: e.target.checked })}
-          className="h-4 w-4 accent-[#14182b]"
+          className="h-4 w-4 accent-[#3b3cf6]"
         />
         Afficher la carte aux élèves
       </label>
@@ -578,7 +578,7 @@ function Formules() {
                         type="checkbox"
                         checked={on}
                         onChange={() => toggle(m.module_id, p.code, !on)}
-                        className="h-4 w-4 accent-[#14182b]"
+                        className="h-4 w-4 accent-[#3b3cf6]"
                       />
                     </td>
                   )

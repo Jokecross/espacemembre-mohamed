@@ -1,7 +1,7 @@
 import { MARQUE } from '../lib/marque'
 
-/** Le logo de Mohamed : son initiale sur le doré (public/logo-96.png, en
- *  attendant un vrai logo), puis le nom en Space Grotesk.
+/** Le logo de Mohamed : son initiale sur le bleu (public/logo-96.png, en
+ *  attendant un vrai logo), puis le nom en Inter gras.
  *  `compact` : la version de l'en-tête du téléphone, un peu plus petite. */
 export default function Logo({ compact = false, className = '' }) {
   const cote = compact ? 28 : 34

@@ -1,24 +1,14 @@
 /* ============================================================
-   CHARTE MOHAMED — celle de sa page de vente et de ses présentations.
-   Thème CLAIR uniquement.
-   Papier crème #F7F5EF, cartes blanches, bloc et champs #FBFAF6,
-   filet #E3DFD3, encre marine #14182B / #555A6C / #737787.
-   Un accent : le doré #E9BC5A. Ce qui est posé dessus s'écrit à
-   l'encre marine ; le doré en petit texte est foncé (#8A6420) pour
-   rester lisible sur le blanc. Le bouton principal est doré, texte
-   marine, comme sur la page.
-   Le vert #1E8A5B est réservé à ce qui est « validé / terminé ».
-   Space Grotesk pour les titres, Inter pour le reste. Polices en
-   local (public/fonts). Si le client change de charte, seules ces
+   CHARTE MOHAMED — celle de sa page de vente (refonte du 29/12).
+   Thème SOMBRE uniquement : fond noir #07070A, cartes #111118,
+   texte blanc cassé. Un accent : le bleu #3B3CF6 de ses sous-titres
+   vidéo ; ce qui est posé dessus s'écrit en blanc ; le bleu en petit
+   texte est éclairci (#9A9BFF) pour rester lisible sur le noir.
+   Le vert #5ADFAB est réservé à ce qui est « validé / terminé ».
+   Inter partout, très gras pour les titres. Polices en local
+   (public/fonts). Si le client change de charte, seules ces
    variables bougent.
    ============================================================ */
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk-var.woff2') format('woff2-variations');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
 @font-face {
   font-family: 'Inter Variable';
   src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
@@ -37,46 +27,46 @@
 }
 
 :root {
-  --color-bg: #f7f5ef;            /* papier */
-  --color-surface: #ffffff;       /* cartes */
-  --color-surface-2: #fbfaf6;     /* bloc dans une carte */
-  --color-field: #fbfaf6;         /* champs */
-  --color-line: #e3dfd3;
-  --color-line-2: #cfcabb;
-  --color-text: #14182b;          /* encre */
-  --color-text-2: #555a6c;        /* gris */
-  --color-text-3: #737787;
-  --color-accent: #e9bc5a;        /* le doré, seul accent */
-  --color-accent-hover: #dfac40;
-  --color-accent-text: #8a6420;   /* le doré en petit texte, foncé pour le blanc */
-  --color-accent-soft: rgba(233, 188, 90, .10);
-  --color-on-accent: #14182b;     /* texte posé sur le doré : l'encre */
-  --color-success: #1e8a5b;       /* validé, terminé */
-  --color-success-soft: rgba(30, 138, 91, .10);
-  --color-error: #b3310f;
-  --grad: linear-gradient(#e9bc5a, #e9bc5a);   /* aplat doré */
-  --color-bouton: #e9bc5a;        /* le bouton principal : doré, texte marine */
-  --color-bouton-hover: #dfac40;
-  --ombre-carte: 0 1px 2px rgba(20, 24, 43, .04), 0 10px 26px -12px rgba(20, 24, 43, .11);
+  --color-bg: #07070a;            /* fond noir */
+  --color-surface: #111118;       /* cartes */
+  --color-surface-2: #181822;     /* bloc dans une carte */
+  --color-field: #0d0d13;         /* champs */
+  --color-line: #23232f;
+  --color-line-2: #33334a;
+  --color-text: #f5f5fa;
+  --color-text-2: #a2a2b5;
+  --color-text-3: #74748a;
+  --color-accent: #3b3cf6;        /* le bleu de Mohamed, seul accent */
+  --color-accent-hover: #2f30e0;
+  --color-accent-text: #9a9bff;   /* le bleu en petit texte, éclairci pour le noir */
+  --color-accent-soft: rgba(59, 60, 246, .16);
+  --color-on-accent: #ffffff;     /* texte posé sur le bleu */
+  --color-success: #5adfab;       /* validé, terminé */
+  --color-success-soft: rgba(90, 223, 171, .10);
+  --color-error: #f87171;
+  --grad: linear-gradient(#3b3cf6, #3b3cf6);   /* aplat bleu */
+  --color-bouton: #3b3cf6;        /* le bouton principal : bleu, texte blanc */
+  --color-bouton-hover: #2f30e0;
+  --ombre-carte: 0 1px 2px rgba(0, 0, 0, .3);
 
   /* Les mêmes, en canaux, pour les opacités de Tailwind (bg-accent/20…). */
-  --rgb-bg: 247 245 239;
-  --rgb-surface: 255 255 255;
-  --rgb-surface-2: 251 250 246;
-  --rgb-text: 20 24 43;
-  --rgb-text-2: 85 90 108;
-  --rgb-text-3: 115 119 135;
-  --rgb-accent: 233 188 90;
-  --rgb-accent-hover: 223 172 64;
-  --rgb-accent-text: 138 100 32;
-  --rgb-on-accent: 20 24 43;
-  --rgb-success: 30 138 91;
-  --rgb-error: 179 49 15;
+  --rgb-bg: 7 7 10;
+  --rgb-surface: 17 17 24;
+  --rgb-surface-2: 24 24 34;
+  --rgb-text: 245 245 250;
+  --rgb-text-2: 162 162 181;
+  --rgb-text-3: 116 116 138;
+  --rgb-accent: 59 60 246;
+  --rgb-accent-hover: 47 48 224;
+  --rgb-accent-text: 154 155 255;
+  --rgb-on-accent: 255 255 255;
+  --rgb-success: 90 223 171;
+  --rgb-error: 248 113 113;
 
-  --font-display: 'Space Grotesk', 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-ui: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-pixel: 'Space Grotesk', 'Inter Variable', sans-serif;
+  --font-pixel: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @tailwind base;
@@ -111,7 +101,7 @@
   /* Les grands titres : Inter serré, comme sur la page de vente. */
   h1, h2 {
     font-family: var(--font-display) !important;
-    font-weight: 560 !important;
+    font-weight: 800 !important;
     letter-spacing: -0.04em;
     line-height: 1.08;
   }
@@ -138,23 +128,23 @@
     @apply card transition duration-200 hover:-translate-y-0.5 hover:border-accent/50;
   }
 
-  /* Le bouton principal : doré, texte marine, comme sur la page. */
+  /* Le bouton principal : bleu, texte blanc, comme sur la page. */
   .btn {
     @apply relative inline-flex items-center justify-center gap-2.5 rounded-[14px] px-6 py-3
            text-[15px] font-semibold transition duration-200
            disabled:cursor-not-allowed disabled:opacity-50;
-    color: var(--color-text);
+    color: var(--color-on-accent);
     background: var(--color-bouton);
     min-height: 48px;
     letter-spacing: .005em;
     font-family: var(--font-ui);
-    box-shadow: 0 12px 24px -14px rgba(169, 120, 31, .75);
+    box-shadow: 0 12px 24px -14px rgba(59, 60, 246, .9);
   }
   @media (hover: hover) {
     .btn:hover:not(:disabled) {
       transform: translateY(-2px);
       background: var(--color-bouton-hover);
-      box-shadow: 0 18px 30px -14px rgba(169, 120, 31, .8);
+      box-shadow: 0 18px 30px -14px rgba(59, 60, 246, 1);
     }
   }
   .btn:active:not(:disabled) { transform: none; }
@@ -164,7 +154,7 @@
     @apply relative inline-flex items-center justify-center gap-2 rounded-[14px] border border-line-strong
            px-5 py-3 text-[14px] font-semibold text-navy transition duration-200;
     min-height: 44px;
-    background: #ffffff;
+    background: var(--color-surface-2);
   }
   @media (hover: hover) {
     .btn-ghost:hover {
@@ -185,7 +175,7 @@
     font-family: var(--font-mono);
   }
 
-  /* Le mot clé d'un titre : brun doré en Space Grotesk, comme sur la page. */
+  /* Le mot clé d'un titre : bleu clair, comme sur la page. */
   .mot-cle {
     color: var(--color-accent-text);
     font-family: var(--font-pixel);
@@ -202,9 +192,9 @@
     letter-spacing: 0;
     line-height: 1.4;
     font-family: var(--font-mono);
-    color: #7a5600;
-    background: rgba(232, 180, 40, .14);
-    border: 1px dashed rgba(160, 115, 0, .5);
+    color: #c9caff;
+    background: rgba(59, 60, 246, .18);
+    border: 1px dashed rgba(154, 155, 255, .5);
     border-radius: 6px;
     padding: 2px 8px;
     vertical-align: middle;
@@ -212,13 +202,13 @@
     white-space: normal;
   }
 
-  /* La carte qui porte le poids de la page : un fin contour doré et
+  /* La carte qui porte le poids de la page : un fin contour bleu et
      un halo discret, comme la carte du formulaire de la page. */
   .carte-phare {
     @apply relative overflow-hidden rounded-[22px] p-6 sm:p-8;
     background: var(--color-surface);
-    border: 1.5px solid rgba(233, 188, 90, .7);
-    box-shadow: 0 0 0 6px rgba(233, 188, 90, .10), var(--ombre-carte);
+    border: 1.5px solid rgba(59, 60, 246, .8);
+    box-shadow: 0 0 0 6px rgba(59, 60, 246, .14), var(--ombre-carte);
   }
 
   /* Une ligne du programme : un numéro, un titre, un état. */
@@ -288,7 +278,7 @@
   .verrou .jour-num b { color: var(--color-text-3); }
 
   /* ---------- Les tuiles : modules et jours ----------
-     Une couverture (un grand numéro sur un fond clair quadrillé), puis le
+     Une couverture (un grand numéro sur un fond sombre quadrillé), puis le
      titre. Pas d'image ni de dessin : la même couverture pour tous, seul le
      numéro change. La tuile « prochaine » prend le contour en dégradé. */
   .tuile {
@@ -314,9 +304,9 @@
     overflow: hidden;
     border-bottom: 1px solid var(--color-line);
     background:
-      linear-gradient(rgba(20, 24, 43, .045) 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(90deg, rgba(20, 24, 43, .045) 1px, transparent 1px) 0 0 / 22px 22px,
-      #f3f0e8;
+      linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px,
+      #0c0c12;
   }
   .verrou .couverture { background: transparent; border-bottom-style: dashed; }
   .couverture .numero {
@@ -324,12 +314,12 @@
     left: 16px;
     bottom: -0.16em;
     font-family: var(--font-pixel);
-    font-weight: 400;
+    font-weight: 800;
     font-size: 96px;
     line-height: 1;
     letter-spacing: -0.05em;
     color: transparent;
-    -webkit-text-stroke: 1.5px #cfcabb;
+    -webkit-text-stroke: 1.5px #3a3a52;
   }
   .couverture .numero small {
     font-size: .36em;
@@ -351,9 +341,9 @@
     width: 220px;
     height: 220px;
     border-radius: 50%;
-    background: #e9bc5a;
+    background: #3b3cf6;
     filter: blur(80px);
-    opacity: .16;
+    opacity: .4;
   }
   .couverture .coin { position: absolute; left: 14px; top: 12px; }
   .couverture .action { position: absolute; right: 14px; bottom: 14px; }
@@ -371,7 +361,7 @@
     .couverture .action { right: 12px; bottom: 10px; }
   }
 
-  /* La marque de section : un petit trait doré. */
+  /* La marque de section : un petit trait bleu. */
   .barres {
     display: inline-block;
     width: 18px;
@@ -398,7 +388,7 @@
   .pill-success { @apply bg-success-bg text-success; }
   .pill-muted { @apply bg-canvas text-muted; }
 
-  /* Une barre de progression : le doré sur un rail clair. */
+  /* Une barre de progression : le bleu sur un rail sombre. */
   .barre-progres { @apply h-1.5 overflow-hidden rounded-full bg-canvas; }
   .barre-progres > span { display: block; height: 100%; border-radius: inherit; background: var(--grad); }
 }
