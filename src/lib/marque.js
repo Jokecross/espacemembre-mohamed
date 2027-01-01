@@ -25,10 +25,10 @@ export const JOURS_WORKSHOP = 7
 // une phrase.
 export const OUTIL = 'Base44'
 
-// Ce que l'élève construit pendant le parcours, écrit pour se lire dans une
-// phrase. [À FOURNIR : le nom de l'app du workshop de Mohamed, s'il y en a un]
-export const NOM_APP = 'ton outil de prospection'
-export const APP = 'ton outil de prospection'
+// Ce que l'élève construit pendant le parcours : son outil d'agence IA
+// (même parcours que le Kairo de Sirius). Nom choisi le 01/01/2027, à valider.
+export const NOM_APP = 'Atlas'
+export const APP = 'Atlas'
 
 // « Rejoindre l'équipe » (la candidature en fin de parcours) vient d'un
 // autre client : elle n'existe pas chez Mohamed. À `false`, la page /equipe,
