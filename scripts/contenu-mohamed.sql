@@ -19,9 +19,9 @@
 --    5. la carte « accompagnement », éteinte.
 --
 --  Répartition PROVISOIRE (à revoir avec les vrais modules, comme le CRM) :
---         Mensuel Builder (mensuel)         modules 1 à 4
---         Annuel Starter  (annuel)          modules 1 à 8
---         Annuel Builder  (annuel_builder)  modules 1 à 11
+--         Mensuel Builder (mensuel)         modules 1 à 7
+--         Annuel Starter  (annuel)          modules 1 à 13
+--         Annuel Builder  (annuel_builder)  modules 1 à 18
 --  Pour changer : modifier `dernier_module`, puis rejouer ce fichier.
 --
 --  Aucun chiffre de résultat, aucune promesse de gain dans ce fichier.
@@ -35,9 +35,9 @@ alter table public.modules add column if not exists jour_parcours int;
 alter table public.plans add column if not exists dernier_module int;
 
 insert into public.plans (code, label, rank, dernier_module) values
-  ('mensuel',        'Mensuel Builder', 1, 4),
-  ('annuel',         'Annuel Starter',  2, 8),
-  ('annuel_builder', 'Annuel Builder',  3, 11)
+  ('mensuel',        'Mensuel Builder', 1, 7),
+  ('annuel',         'Annuel Starter',  2, 13),
+  ('annuel_builder', 'Annuel Builder',  3, 18)
 on conflict (code) do update
   set label = excluded.label, rank = excluded.rank, dernier_module = excluded.dernier_module;
 
@@ -49,18 +49,28 @@ on conflict (code) do update
 -- de déblocage). Titres provisoires, repris de la page de vente.
 drop table if exists _mohamed_modules;
 create temporary table _mohamed_modules (pos int primary key, titre text, duree int, jour int);
+-- 18 modules posés le 01/01/2027 : les 12 épisodes de Mohamed (Ep1 à Ep12) puis ses
+-- 6 captures d'écran. Titres traduits de ses noms de fichiers ; « À l'écran ·
+-- partie N » est provisoire. Les vidéos (liens Drive) sont en base, pas ici.
 insert into _mohamed_modules values
-  (1, 'Prendre en main le logiciel IA', null, 0),
-  (2, 'Ton premier site, du vide au site fini', null, null),
-  (3, 'Ta première appli : réservation ou fidélité', null, null),
-  (4, 'Ton exemple à montrer aux commerçants', null, null),
-  (5, 'Repérer les commerces qui en ont besoin', null, null),
-  (6, 'Les messages à envoyer', null, null),
-  (7, 'Les scripts pour leur parler', null, null),
-  (8, 'Présenter ton exemple', null, null),
-  (9, 'Construire ce que veut le commerçant', null, null),
-  (10, 'Lui livrer un travail propre', null, null),
-  (11, 'Recommencer avec le commerce suivant', null, null);
+  (1, 'Introduction à l''IA', null, 0),
+  (2, 'Qui est Mohamed', null, null),
+  (3, 'Ce que tu vas apprendre dans la formation', null, null),
+  (4, 'Si tu bloques sur une étape', null, null),
+  (5, 'Les défis que tu vas rencontrer', null, null),
+  (6, 'Comment réussir dans ce domaine', null, null),
+  (7, 'Le bon état d''esprit', null, null),
+  (8, 'Ce qui t''attend', null, null),
+  (9, 'La régularité bat le talent', null, null),
+  (10, 'Les plus gros blocages', null, null),
+  (11, 'L''histoire de Mohamed', null, null),
+  (12, 'Quel est ton rôle', null, null),
+  (13, 'À l''écran · partie 1', null, null),
+  (14, 'À l''écran · partie 2', null, null),
+  (15, 'À l''écran · partie 3', null, null),
+  (16, 'À l''écran · partie 4', null, null),
+  (17, 'À l''écran · partie 5', null, null),
+  (18, 'À l''écran · partie 6', null, null);
 
 insert into public.modules (position, title, is_intro, is_bonus, jour_parcours)
 select pos, titre, false, false, jour
